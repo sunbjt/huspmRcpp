@@ -66,10 +66,11 @@ and 1.4M patterns in 254 s. If you need a large result at that scale, use
 
 ## Example
 
-A runnable tour lives in `inst/examples/demo.R`:
+A runnable tour lives in `inst/examples/demo.R`, and an industrial-scale benchmark (~1M events, 10,000+ SKUs, Zipf frequencies, log-normal utilities) lives in `inst/examples/large_scale.R`:
 
 ```sh
 Rscript "$(Rscript -e 'cat(system.file("examples/demo.R", package="huspmRcpp"))')"
+Rscript "$(Rscript -e 'cat(system.file("examples/large_scale.R", package="huspmRcpp"))')"
 ```
 
 ```r

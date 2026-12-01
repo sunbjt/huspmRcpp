@@ -2,18 +2,20 @@
 % Please edit documentation in R/huspm.R
 \name{print.huspm}
 \alias{print.huspm}
-\title{Print a huspm result}
+\title{打印 huspm 挖掘结果}
 \usage{
-\method{print}{huspm}(x, ...)
+\method{print}{huspm}(x, max_rows = 20, ...)
 }
 \arguments{
-\item{x}{a `huspm` object.}
+\item{x}{`huspm` 对象。}
 
-\item{...}{passed on to [print.data.frame()].}
+\item{max_rows}{最多打印多少个模式。默认为 20，使用 `max_rows = Inf` 打印所有结果。}
+
+\item{...}{传递给 `print.data.frame()` 的额外参数。}
 }
 \value{
-`x`, invisibly.
+原对象 `x`，不可见返回。
 }
 \description{
-Print a huspm result
+打印 huspm 挖掘结果
 }

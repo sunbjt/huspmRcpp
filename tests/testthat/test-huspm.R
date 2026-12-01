@@ -522,3 +522,58 @@ test_that("results match brute-force with min_utility and min_support filtering"
   expect_equal(huspm_res$pattern, bf_res$pattern)
   expect_equal(huspm_res$utility, bf_res$utility)
 })
+
+test_that("top_k breaks ties by pattern lexicographic order even when labels are unsorted", {
+  # "Z" appears before "A" in input, so Z gets integer id 0 and A gets id 1.
+  # Tied at utility 100, length 1: "A" must beat "Z".
+  x <- data.frame(
+    sequence_id = c(1, 2),
+    item_id     = c("Z", "A"),
+    utility     = c(100, 100)
+  )
+  k1 <- huspm(x, min_utility = 0, top_k = 1, max_length = 2)
+  expect_identical(k1$pattern, "A")
+
+  # Also check length-2 ties where first item appears out of alphabetical order
+  x2 <- data.frame(
+    sequence_id = c(1, 1, 2, 2),
+    item_id     = c("Z", "B", "A", "C"),
+    utility     = c(50, 50, 50, 50)
+  )
+  full2 <- huspm(x2, min_utility = 0, max_length = 2)
+  tk2   <- huspm(x2, min_utility = 0, top_k = 1, max_length = 2)
+  expect_identical(tk2$pattern, full2$pattern[1])
+  expect_identical(tk2$pattern, "A -> C")
+})
+
+test_that("prepare_huspm_data rejects NA in time column", {
+  x <- data.frame(
+    sequence_id = c(1, 1),
+    item_id     = c("A", "B"),
+    utility     = c(1, 2),
+    time        = c(1, NA)
+  )
+  expect_error(prepare_huspm_data(x, time = "time"), "time column cannot contain NA")
+})
+
+test_that("parallel root mining with many items matches brute-force", {
+  set.seed(99)
+  x <- do.call(rbind, lapply(1:8, function(s) {
+    n <- sample(4:6, 1)
+    data.frame(
+      sequence_id = s,
+      item_id     = sample(LETTERS[1:12], n, replace = TRUE),
+      utility     = sample(1:10, n, replace = TRUE)
+    )
+  }))
+  full <- huspm(x, min_utility = 0, max_length = 3)
+  bf   <- bruteforce_huspm(x, min_utility = 0, max_length = 3,
+                           min_support = 1, include_singletons = TRUE)
+  expect_equal(nrow(full), nrow(bf))
+  expect_identical(full$pattern, bf$pattern)
+  expect_equal(full$utility, bf$utility, tolerance = 1e-8)
+  expect_identical(full$support, bf$support)
+
+  tk <- huspm(x, min_utility = 0, top_k = 15, max_length = 3)
+  expect_identical(tk$pattern, head(full, 15)$pattern)
+})

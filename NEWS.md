@@ -1,3 +1,14 @@
+# huspmRcpp 0.2.1
+
+## Fixed
+
+- Fixed segfault / stack imbalance caused by calling `Rcpp::checkUserInterrupt()` and `Rcpp::stop()` from background worker threads.
+- Replaced unbounded per-root `std::async` spawning and full `HUSPM` object copying with a bounded thread pool sharing read-only data (`items`, `utils`, `gtab`).
+- Fixed `top_k` tie-breaking in C++ so ties are resolved by pattern label lexicographic order (matching R output sorting) rather than input appearance order.
+- Fixed double-counting of `util_sum` in root upper-bound computation and added early filtering for `support < min_support`.
+- Added `NA` check for `time` column and `as.data.frame()` coercion in `prepare_huspm_data()`.
+- Cleaned up `DESCRIPTION`, removed `src/Makevars` (`CXX_STD = CXX11`), and regenerated `man/*.Rd` documentation.
+
 # huspmRcpp 0.2.0
 
 ## Breaking change

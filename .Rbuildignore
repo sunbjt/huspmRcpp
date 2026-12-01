@@ -2,3 +2,5 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^\.Rbuildignore$
+^\.\.Rcheck$
+^LICENSE\.md$

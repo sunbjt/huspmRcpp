@@ -21,6 +21,7 @@
 ```r
 # install.packages("pak")
 pak::pkg_install("sunbjt/huspmRcpp")
+# pak::local_install('~/github/huspmRcpp')
 ```
 
 或者使用 `devtools` 安装：
@@ -89,9 +90,17 @@ print(ans)
 
 ## 并行计算说明
 
-`huspmRcpp` 使用 C++11 标准库中的 `std::async` 和 `std::future` 实现自动并行。每个根项目（即长度为 1 的单项目模式）在单独的线程中处理，每个线程都有自己独立的 scratch 空间，处理过程中不需要锁，只有在最后合并结果的时候才使用一个互斥锁保护共享的结果结构。
+`huspmRcpp` 使用基于 `std::thread` 的有界线程池对根项目进行动态并行处理。所有工作线程共享只读的输入序列与动态规划上界表，各自维护独立的线程本地 scratch 空间与局部堆/结果缓存，并通过原子阈值在 Top-K 模式下共享剪枝下界，全部线程结束后在主线程安全合并结果。
 
 当输入数据中有很多独特的根项目时，并行计算可以显著提升性能，算法会自动利用多个 CPU 核心，不需要用户做任何修改。
+
+## 大规模示例
+
+包内附带了一个模拟工业环境的基准脚本 `inst/examples/large_scale.R`（15 万序列、约 100 万事件、10,000+ SKU、Zipf 长尾分布与对数正态效用）：
+
+```sh
+Rscript "$(Rscript -e 'cat(system.file("examples/large_scale.R", package="huspmRcpp"))')"
+```
 
 ## 数据格式要求
 

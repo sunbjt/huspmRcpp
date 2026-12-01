@@ -2,11 +2,11 @@
 % Please edit documentation in R/huspm.R
 \name{huspm}
 \alias{huspm}
-\title{High-Utility Sequential Pattern Mining}
+\title{高效用频繁序列模式挖掘 (High-Utility Sequential Pattern Mining)}
 \usage{
 huspm(
   data,
-  min_utility,
+  min_utility = 0,
   top_k = NULL,
   max_length = 5L,
   sequence_id = "sequence_id",
@@ -18,36 +18,42 @@ huspm(
 )
 }
 \arguments{
-\item{data}{data.frame containing sequence_id, item_id, utility.}
+\item{data}{输入数据框，包含 `sequence_id`, `item_id`, `utility` 列。}
 
-\item{min_utility}{minimum total pattern utility; one finite non-negative number.}
+\item{min_utility}{最小总模式效用，必须是一个有限非负数。所有满足条件的模式都会被输出。}
 
-\item{top_k}{if supplied, keep only the top K patterns. "Top K" means the first
-K patterns of the output order above, so ties are resolved by the same rule
-rather than by discovery order.}
+\item{top_k}{如果提供，则只保留前 K 个满足条件的模式。这里的"前 K"指的是按输出顺序保留前 K 个，
+因此平局会按照相同规则解决，而不是按照发现顺序。如果不提供，会输出所有满足条件的模式。}
 
-\item{max_length}{maximum number of items in a pattern.}
+\item{max_length}{模式中允许的最大项目个数，必须是正整数。}
 
-\item{sequence_id}{sequence identifier column.}
+\item{sequence_id}{表示序列ID的列名。}
 
-\item{item_id}{item identifier column.}
+\item{item_id}{表示项目ID的列名。}
 
-\item{utility}{utility column.}
+\item{utility}{表示项目效用（权重）的列名。}
 
-\item{time}{optional ordering column.}
+\item{time}{可选列名，用于排序同一个序列中的事件顺序。如果不提供，则按输入数据的顺序排序。}
 
-\item{min_support}{optional minimum number of sequences containing a pattern.}
+\item{min_support}{可选参数，表示一个模式至少需要出现在多少个不同序列中才能被保留。必须是正整数。}
 
-\item{include_singletons}{include 1-item patterns.}
+\item{include_singletons}{是否输出长度为1的单项目模式。默认为 TRUE。}
 }
 \value{
-data.frame with pattern, length, utility, support, utility_ratio.
+数据框，包含以下列：
+  \item{pattern}{字符型模式标签，项目之间用 ` -> ` 分隔}
+  \item{length}{整型，模式中包含的项目个数}
+  \item{utility}{数值型，模式的总效用（每个序列中最大嵌入效用之和）}
+  \item{support}{整型，包含这个模式的序列个数}
+  \item{utility_ratio}{数值型，模式总效用除以所有输入事件效用之和。注意：由于模式效用是每个序列中的最大嵌入，
+    分母是所有输入事件的总和，因此这个比例不会加起来等于 1.0，并且可能会对出现在多个模式中的事件重复计数。}
 }
 \description{
-Pattern utility is defined as the sum over sequences of the maximum-utility
-embedding of the pattern in that sequence. Utilities must be positive.
+挖掘数据集中所有满足最小效用阈值的序列模式。模式效用定义为每个序列中该模式的最大嵌入效用之和。
+所有输入项目的效用必须为正。
 }
 \details{
-Patterns are returned in a deterministic order: utility descending, then
-length ascending, then pattern lexicographic ascending.
+挖掘结果按以下规则确定顺序：先按模式效用降序排列，再按模式长度升序排列，最后按模式字典序升序排列。
+
+当有多个根项目时，算法会自动利用多线程并行处理每个根项目，自动利用多个CPU核心加速计算。
 }

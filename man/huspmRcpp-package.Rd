@@ -18,12 +18,20 @@ namespace or its DLL, so Rcpp's C-callables (`Rcpp_precious_remove`,
 fails with "no function 'Rcpp' provided by package 'Rcpp_precious_remove'".
 `Rcpp::compileAttributes()` does not emit this line either.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/sunbjt/huspmRcpp}
+  \item Report bugs at \url{https://github.com/sunbjt/huspmRcpp/issues}
+}
+
+}
 \author{
-\strong{Maintainer}: OpenAI HUSPM \email{example@example.com}
+\strong{Maintainer}: Danniel Liu \email{sunbjt@gmail.com}
 
 Authors:
 \itemize{
-  \item OpenAI HUSPM \email{example@example.com}
+  \item Danniel Liu \email{sunbjt@gmail.com}
 }
 
 }

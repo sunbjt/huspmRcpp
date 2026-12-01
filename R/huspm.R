@@ -24,12 +24,13 @@ prepare_huspm_data <- function(data,
   miss <- setdiff(needed, names(data))
   if (length(miss)) stop("Missing columns: ", paste(miss, collapse = ", "))
 
-  d <- data[, needed, drop = FALSE]
+  d <- as.data.frame(data)[, needed, drop = FALSE]
   names(d) <- c("sequence_id", "item_id", "utility")
 
   if (!is.null(time)) {
     if (!time %in% names(data)) stop("time column not found: ", time)
     d$..time <- data[[time]]
+    if (anyNA(d$..time)) stop("time column cannot contain NA.")
     d <- d[order(d$sequence_id, d$..time, seq_len(nrow(d))), , drop = FALSE]
     d$..time <- NULL
   } else {
@@ -137,7 +138,8 @@ huspm <- function(data,
     top_k = if (is.null(top_k)) 0L else top_k,
     max_length = max_length,
     min_support = min_support,
-    include_singletons = include_singletons
+    include_singletons = include_singletons,
+    item_labels = x$item_labels
   )
 
   if (!nrow(out)) return(empty_huspm())
@@ -165,7 +167,7 @@ huspm <- function(data,
 
   out <- out[, c("pattern", "length", "utility", "support", "utility_ratio")]
   # Re-sort to match documented ordering: utility descending, length ascending, pattern ascending
-  out <- out[order(-out$utility, out$length, out$pattern), ]
+  out <- out[order(-out$utility, out$length, out$pattern, method = "radix"), ]
   rownames(out) <- NULL
   class(out) <- c("huspm", "data.frame")
   out

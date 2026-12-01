@@ -2,7 +2,7 @@
 % Please edit documentation in R/huspm.R
 \name{prepare_huspm_data}
 \alias{prepare_huspm_data}
-\title{Prepare sequence data for HUSPM}
+\title{预处理高效用频繁序列挖掘的输入数据}
 \usage{
 prepare_huspm_data(
   data,
@@ -13,19 +13,24 @@ prepare_huspm_data(
 )
 }
 \arguments{
-\item{data}{data.frame with sequence_id, item_id, utility.}
+\item{data}{输入数据框，包含 `sequence_id`, `item_id`, `utility` 列。}
 
-\item{sequence_id}{column name for sequence id.}
+\item{sequence_id}{表示序列ID的列名。}
 
-\item{item_id}{column name for item id.}
+\item{item_id}{表示项目ID的列名。}
 
-\item{utility}{column name for positive utility.}
+\item{utility}{表示项目效用（权重）的列名。}
 
-\item{time}{optional column name used to order events within each sequence.}
+\item{time}{可选列名，用于排序同一个序列中的事件顺序。如果不提供，则按输入数据的顺序排序。}
 }
 \value{
-A list suitable for the C++ backend.
+包含以下组件的列表：
+  \item{sequence}{0-based整数序列ID}
+  \item{item}{0-based整数项目ID}
+  \item{utility}{数值型项目效用}
+  \item{sequence_labels}{原始序列标签字符向量}
+  \item{item_labels}{原始项目标签字符向量}
 }
 \description{
-Prepare sequence data for HUSPM
+将输入数据框转换为算法需要的内部格式。输入数据框必须包含序列ID、项目ID和项目效用。
 }

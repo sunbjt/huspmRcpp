@@ -11,8 +11,8 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // huspm_cpp
-DataFrame huspm_cpp(IntegerVector seq, IntegerVector item, NumericVector utility, int n_sequences, int n_items, double min_utility, int top_k, int max_length, int min_support, bool include_singletons);
-RcppExport SEXP _huspmRcpp_huspm_cpp(SEXP seqSEXP, SEXP itemSEXP, SEXP utilitySEXP, SEXP n_sequencesSEXP, SEXP n_itemsSEXP, SEXP min_utilitySEXP, SEXP top_kSEXP, SEXP max_lengthSEXP, SEXP min_supportSEXP, SEXP include_singletonsSEXP) {
+DataFrame huspm_cpp(IntegerVector seq, IntegerVector item, NumericVector utility, int n_sequences, int n_items, double min_utility, int top_k, int max_length, int min_support, bool include_singletons, CharacterVector item_labels);
+RcppExport SEXP _huspmRcpp_huspm_cpp(SEXP seqSEXP, SEXP itemSEXP, SEXP utilitySEXP, SEXP n_sequencesSEXP, SEXP n_itemsSEXP, SEXP min_utilitySEXP, SEXP top_kSEXP, SEXP max_lengthSEXP, SEXP min_supportSEXP, SEXP include_singletonsSEXP, SEXP item_labelsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -26,13 +26,14 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type max_length(max_lengthSEXP);
     Rcpp::traits::input_parameter< int >::type min_support(min_supportSEXP);
     Rcpp::traits::input_parameter< bool >::type include_singletons(include_singletonsSEXP);
-    rcpp_result_gen = Rcpp::wrap(huspm_cpp(seq, item, utility, n_sequences, n_items, min_utility, top_k, max_length, min_support, include_singletons));
+    Rcpp::traits::input_parameter< CharacterVector >::type item_labels(item_labelsSEXP);
+    rcpp_result_gen = Rcpp::wrap(huspm_cpp(seq, item, utility, n_sequences, n_items, min_utility, top_k, max_length, min_support, include_singletons, item_labels));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_huspmRcpp_huspm_cpp", (DL_FUNC) &_huspmRcpp_huspm_cpp, 10},
+    {"_huspmRcpp_huspm_cpp", (DL_FUNC) &_huspmRcpp_huspm_cpp, 11},
     {NULL, NULL, 0}
 };
 
