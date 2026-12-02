@@ -3,9 +3,11 @@ Type: Package
 Title: High-Utility Sequential Pattern Mining with Rcpp
 Version: 0.2.1
 Authors@R: person("Danniel", "Liu", email = "sunbjt@gmail.com", role = c("aut", "cre"))
-Description: High-utility sequential pattern mining for positive-utility single-item events,
-    implemented in R and Rcpp. Supports minimum utility thresholds, Top-K mining,
-    maximum pattern length, and deterministic result ordering.
+Description: Mines ordered event sequences weighted by positive value or utility
+    (such as revenue, profit, or duration) in R and Rcpp, surfacing high-value
+    paths even when they are less frequent than low-value noise. Supports
+    minimum utility thresholds, minimum support, Top-K mining, maximum pattern
+    length, and deterministic result ordering.
 URL: https://github.com/sunbjt/huspmRcpp
 BugReports: https://github.com/sunbjt/huspmRcpp/issues
 License: MIT + file LICENSE
